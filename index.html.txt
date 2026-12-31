@@ -1,0 +1,964 @@
+`html
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Єзупільські ковбаси — Справжній смак Прикарпаття</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (заголовки) + Inter (основний текст) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        charcoal: '#1A1310',
+                        espresso: '#261C17',
+                        cream: '#F9F5EF',
+                        parchment: '#F1E9DD',
+                        terracotta: '#8B2E24',
+                        burgundy: '#6E2018',
+                        amberGold: '#C88A3B',
+                        amberLight: '#E5B064',
+                        warmGray: '#6B5E55',
+                    },
+                    boxShadow: {
+                        'craft': '0 10px 30px -10px rgba(26, 19, 16, 0.15)',
+                        'craft-lg': '0 20px 40px -15px rgba(26, 19, 16, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Тонка текстура крафтового фону та плавні переходи */
+        body {
+            background-color: #F9F5EF;
+            color: #261C17;
+        }
+        .hero-pattern {
+            background-color: #1A1310;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(139, 46, 36, 0.28) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(200, 138, 59, 0.18) 0%, transparent 50%),
+                radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+            background-size: 100% 100%, 100% 100%, 28px 28px;
+        }
+        .drawer-transition {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Кастомний скролбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1E9DD;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C88A3B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B2E24;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden selection:bg-terracotta selection:text-cream">
+
+    <!-- ==================== ШАПКА (HEADER) ==================== -->
+    <header id="mainHeader" class="fixed top-0 left-0 right-0 z-40 bg-charcoal/95 backdrop-blur-md border-b border-amberGold/20 text-cream transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Логотип -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-amberGold to-terracotta flex items-center justify-center shadow-lg border border-amberLight/40 group-hover:scale-105 transition-transform">
+<span class="text-xl" aria-hidden="true">🥩</span>
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-serif text-lg sm:text-xl font-bold tracking-wide text-cream group-hover:text-amberLight transition-colors">
+                        Єзупільські ковбаси
+                    </span>
+                    <span class="block text-[10px] sm:text-xs uppercase tracking-[0.2em] text-amberGold/90">
+                        Крафтова коптильня • З 1998 р.
+                    </span>
+                </div>
+            </a>
+
+            <!-- Навігація (Desktop) -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cream/85">
+                <a href="#advantages" class="hover:text-amberLight transition-colors">Переваги</a>
+                <a href="#catalog" class="hover:text-amberLight transition-colors">Каталог</a>
+                <a href="#about" class="hover:text-amberLight transition-colors">Про нас</a>
+                <a href="#contacts" class="hover:text-amberLight transition-colors">Контакти</a>
+            </nav>
+
+            <!-- Кнопка кошика та мобільне меню -->
+            <div class="flex items-center gap-3">
+                <button onclick="openCart()" class="relative flex items-center gap-2.5 bg-terracotta hover:bg-burgundy text-cream px-4 py-2.5 rounded-full font-medium text-sm transition-all shadow-md hover:shadow-lg active:scale-95 border border-amberLight/20">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Кошик</span>
+                    <span id="cartCountBadge" class="bg-amberGold text-charcoal text-xs font-bold min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center transition-transform">
+                        0
+                    </span>
+                </button>
+
+                <!-- Кнопка мобільного меню -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-full bg-espresso text-cream hover:text-amberLight border border-amberGold/20" aria-label="Меню">
+                    <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобільна навігація -->
+        <div id="mobileMenu" class="hidden md:hidden bg-espresso border-b border-amberGold/20 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#advantages" onclick="toggleMobileMenu()" class="block py-2.5 px-4 rounded-xl hover:bg-charcoal text-cream/90 hover:text-amberLight transition-colors">Переваги</a>
+            <a href="#catalog" onclick="toggleMobileMenu()" class="block py-2.5 px-4 rounded-xl hover:bg-charcoal text-cream/90 hover:text-amberLight transition-colors">Каталог</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2.5 px-4 rounded-xl hover:bg-charcoal text-cream/90 hover:text-amberLight transition-colors">Про нас</a>
+            <a href="#contacts" onclick="toggleMobileMenu()" class="block py-2.5 px-4 rounded-xl hover:bg-charcoal text-cream/90 hover:text-amberLight transition-colors">Контакти</a>
+        </div>
+    </header>
+
+    <!-- ==================== ГОЛОВНИЙ ЕКРАН (HERO) ==================== -->
+    <section class="hero-pattern relative pt-32 pb-20 lg:pt-44 lg:pb-32 text-cream overflow-hidden">
+        <!-- Декоративна рамка знизу -->
+        <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-cream to-transparent opacity-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Текстовий блок -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-espresso/90 border border-amberGold/40 text-amberLight text-xs sm:text-sm font-medium mb-6 shadow-md">
+<i data-lucide="flame" class="w-4 h-4 text-amberGold"></i>
+                        <span>Натуральне копчення на букових та вільхових дровах</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.15] tracking-tight mb-6">
+                        Справжній смак <span class="text-amberLight italic">Прикарпаття</span> з Єзуполя
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-cream/80 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Сімейні рецепти, 100% добірна свинина та яловичина від місцевих фермерів, ароматні спеції та жодних штучних домішок. Щоденна свіжа поставка прямо до нашої крамниці в Івано-Франківську.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#catalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-terracotta to-burgundy hover:from-burgundy hover:to-terracotta text-cream px-8 py-4 rounded-full font-semibold text-base shadow-lg hover:shadow-terracotta/30 transition-all hover:-translate-y-0.5">
+                            <i data-lucide="utensils" class="w-5 h-5"></i>
+                            <span>Дивитись каталог</span>
+                        </a>
+                        <button onclick="openCart()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-transparent hover:bg-cream/10 text-cream border-2 border-amberGold/60 hover:border-amberLight px-8 py-4 rounded-full font-semibold text-base transition-all">
+                            <i data-lucide="truck" class="w-5 h-5 text-amberGold"></i>
+                            <span>Замовити доставку</span>
+                        </button>
+                    </div>
+
+                    <!-- Міні-показники -->
+                    <div class="mt-10 pt-8 border-t border-cream/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-amberLight">100%</div>
+                            <div class="text-xs text-cream/60 mt-1">Натуральне м'ясо</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-amberLight">0%</div>
+                            <div class="text-xs text-cream/60 mt-1">Штучних добавок</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-amberLight">25+</div>
+                            <div class="text-xs text-cream/60 mt-1">Видів делікатесів</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Декоративна візуальна картка справа -->
+                <div class="lg:col-span-5 relative hidden sm:block">
+                    <div class="relative mx-auto max-w-md rounded-3xl bg-gradient-to-br from-espresso via-charcoal to-burgundy/40 p-8 border border-amberGold/30 shadow-craft-lg">
+                        <div class="absolute -top-4 -right-4 bg-amberGold text-charcoal font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-full shadow-lg">
+                            Хіт продажу
+                        </div>
+                        <div class="w-full aspect-square rounded-2xl bg-gradient-to-br from-terracotta/30 via-espresso to-charcoal border border-amberGold/20 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,138,59,0.18),transparent_70%)]"></div>
+<span class="text-8xl mb-4 drop-shadow-2xl relative z-10 select-none" aria-hidden="true">🥓</span>
+                            <h3 class="font-serif text-2xl font-bold text-amberLight relative z-10">Єзупільська домашня кільцева</h3>
+                            <p class="text-sm text-cream/75 mt-2 relative z-10">Копчена на букових та вишневих дровах з часничком і чорним перцем</p>
+                            <div class="mt-5 inline-flex items-baseline gap-1 bg-charcoal/80 px-5 py-2 rounded-full border border-amberGold/30 relative z-10">
+                                <span class="text-2xl font-bold text-amberLight">395 ₴</span>
+                                <span class="text-xs text-cream/60">/ 1 кг</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ПЕРЕВАГИ (4 КАРТКИ) ==================== -->
+    <section id="advantages" class="py-16 lg:py-24 bg-cream relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-terracotta font-semibold text-xs uppercase tracking-[0.2em]">Чому обирають нас</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2">
+                    Чесний продукт без компромісів
+                </h2>
+                <div class="w-20 h-1 bg-amberGold mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Картка 1 -->
+                <div class="bg-white rounded-3xl p-7 border border-parchment shadow-craft hover:shadow-craft-lg transition-all hover:-translate-y-1 group">
+                    <div class="w-14 h-14 rounded-2xl bg-terracotta/10 text-terracotta flex items-center justify-center mb-5 group-hover:bg-terracotta group-hover:text-cream transition-colors">
+                        <i data-lucide="award" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-2">100% добірне м'ясо</h3>
+                    <p class="text-sm text-warmGray leading-relaxed">
+                        Працюємо виключно зі свіжим охолодженим м'ясом від перевірених фермерських господарств Прикарпаття.
+                    </p>
+                </div>
+
+                <!-- Картка 2 -->
+                <div class="bg-white rounded-3xl p-7 border border-parchment shadow-craft hover:shadow-craft-lg transition-all hover:-translate-y-1 group">
+                    <div class="w-14 h-14 rounded-2xl bg-amberGold/15 text-amberGold flex items-center justify-center mb-5 group-hover:bg-amberGold group-hover:text-charcoal transition-colors">
+                        <i data-lucide="flame" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-2">Копчення на дровах</h3>
+                    <p class="text-sm text-warmGray leading-relaxed">
+                        Традиційні печі на букових, вільхових та вишневих дровах. Ніякого «рідкого диму» чи ароматизаторів.
+                    </p>
+                </div>
+
+                <!-- Картка 3 -->
+                <div class="bg-white rounded-3xl p-7 border border-parchment shadow-craft hover:shadow-craft-lg transition-all hover:-translate-y-1 group">
+                    <div class="w-14 h-14 rounded-2xl bg-terracotta/10 text-terracotta flex items-center justify-center mb-5 group-hover:bg-terracotta group-hover:text-cream transition-colors">
+                        <i data-lucide="leaf" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-2">Авторські рецепти</h3>
+<p class="text-sm text-warmGray leading-relaxed">
+                        Перевірені роками єзупільські рецептури з натуральними травами, часником, перцем та без штучних добавок.
+                    </p>
+                </div>
+
+                <!-- Картка 4 -->
+                <div class="bg-white rounded-3xl p-7 border border-parchment shadow-craft hover:shadow-craft-lg transition-all hover:-translate-y-1 group">
+                    <div class="w-14 h-14 rounded-2xl bg-amberGold/15 text-amberGold flex items-center justify-center mb-5 group-hover:bg-amberGold group-hover:text-charcoal transition-colors">
+                        <i data-lucide="clock" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-2">Щоденна свіжість</h3>
+                    <p class="text-sm text-warmGray leading-relaxed">
+                        Кожного ранку свіжа партія з коптильні в Єзуполі приїжджає прямо на полиці в Івано-Франківську.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== КАТАЛОГ ПРОДУКЦІЇ ==================== -->
+    <section id="catalog" class="py-16 lg:py-24 bg-parchment/60 border-y border-parchment">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Заголовок -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-terracotta font-semibold text-xs uppercase tracking-[0.2em]">Наша вітрина</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2">
+                    Каталог смаколиків
+                </h2>
+                <p class="text-warmGray text-sm sm:text-base mt-3">
+                    Обирайте улюблені позиції та замовляйте з кроком по 0.5 кг або 1 порції.
+                </p>
+            </div>
+
+            <!-- Фільтри категорій -->
+            <div id="categoryFilters" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12">
+                <!-- Генеруються через JS -->
+            </div>
+
+            <!-- Сітка товарів -->
+            <div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Генеруються через JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ПРО БРЕНД ТА ТРАДИЦІЇ ==================== -->
+    <section id="about" class="py-16 lg:py-24 bg-charcoal text-cream relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-terracotta/15 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-amberGold/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Декоративна ілюстрація / Історична картка -->
+                <div class="order-2 lg:order-1">
+                    <div class="rounded-3xl bg-espresso border border-amberGold/30 p-8 sm:p-10 shadow-craft-lg relative">
+                        <div class="flex items-center gap-4 mb-6 pb-6 border-b border-cream/10">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-terracotta to-amberGold flex items-center justify-center text-3xl shadow-md">
+                                🔥
+                            </div>
+                            <div>
+                                <div class="font-serif text-xl font-bold text-amberLight">Селище Єзупіль</div>
+                                <div class="text-sm text-cream/65">Івано-Франківська область</div>
+                            </div>
+                        </div>
+<blockquote class="font-serif italic text-xl sm:text-2xl text-cream/90 leading-relaxed mb-6">
+                            «Справжня ковбаса не терпить поспіху. Вона любить тихий дим букових дров, добрий часник і руки майстра, який робить її як для власної родини.»
+                        </blockquote>
+
+                        <div class="grid grid-cols-2 gap-4 pt-4">
+                            <div class="bg-charcoal/70 rounded-2xl p-4 border border-cream/10">
+                                <div class="text-amberGold font-serif text-2xl font-bold">12+ год</div>
+                                <div class="text-xs text-cream/65 mt-1">Натурального копчення</div>
+                            </div>
+                            <div class="bg-charcoal/70 rounded-2xl p-4 border border-cream/10">
+                                <div class="text-amberGold font-serif text-2xl font-bold">Щодня</div>
+                                <div class="text-xs text-cream/65 mt-1">Свіжі поставки в ІФ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Текст історії -->
+                <div class="order-1 lg:order-2">
+                    <span class="text-amberGold font-semibold text-xs uppercase tracking-[0.2em]">Наша історія</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-6 leading-tight">
+                        Традиції з прикарпатського містечка Єзупіль
+                    </h2>
+                    <div class="space-y-4 text-cream/80 text-sm sm:text-base leading-relaxed">
+                        <p>
+                            Історія <strong class="text-amberLight">«Єзупільських ковбас»</strong> почалася з невеликої сімейної коптильні в мальовничому прикарпатському селищі Єзупіль. Наші предки знали, як зберегти справжній смак м'яса без жодної хімії — за допомогою солі, свіжого часнику, запашного перцю та правильного диму.
+                        </p>
+                        <p>
+                            Сьогодні ми бережно зберігаємо ці традиції. Кожне кільце домашньої ковбаси, кожен шматочок підчеревини чи балику проходить ручний відбір, дозрівання у спеціях та повільне копчення на натуральних дровах.
+                        </p>
+                        <p>
+                            Щоб мешканці Івано-Франківська могли щодня куштувати свіжу продукцію прямо з коптильні, ми відкрили фірмову крамницю в районі Княгинин на вулиці Владики Софрона Мудрого, 39.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="#catalog" class="inline-flex items-center gap-2 bg-amberGold hover:bg-amberLight text-charcoal font-semibold px-6 py-3 rounded-full transition-colors text-sm">
+                            <span>Спробувати наші хіти</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== КОНТАКТИ ТА ФУТЕР ==================== -->
+    <footer id="contacts" class="bg-espresso text-cream border-t border-amberGold/20 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 pb-12 border-b border-cream/10">
+                <!-- Про бренд у футері -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amberGold to-terracotta flex items-center justify-center text-lg">
+                            🥩
+                        </div>
+                        <span class="font-serif text-xl font-bold text-cream">Єзупільські ковбаси</span>
+</div>
+                    <p class="text-sm text-cream/70 leading-relaxed mb-6">
+                        Локальний крафтовий бренд натуральних м'ясних виробів з Прикарпаття. Свіжість, яку чути з першого аромату.
+                    </p>
+                    <!-- Месенджери -->
+                    <div class="flex items-center gap-3">
+                        <a href="https://t.me/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-charcoal hover:bg-terracotta border border-cream/15 text-xs font-medium flex items-center gap-2 transition-colors">
+                            <i data-lucide="send" class="w-3.5 h-3.5 text-amberGold"></i>
+                            Telegram
+                        </a>
+                        <a href="viber://chat" class="px-4 py-2 rounded-full bg-charcoal hover:bg-terracotta border border-cream/15 text-xs font-medium flex items-center gap-2 transition-colors">
+                            <i data-lucide="message-circle" class="w-3.5 h-3.5 text-amberGold"></i>
+                            Viber
+                        </a>
+                        <a href="https://instagram.com/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-charcoal hover:bg-terracotta border border-cream/15 text-xs font-medium flex items-center gap-2 transition-colors">
+                            <i data-lucide="instagram" class="w-3.5 h-3.5 text-amberGold"></i>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Адреса та графік -->
+                <div class="space-y-4">
+                    <h3 class="font-serif text-lg font-bold text-amberLight">Наша крамниця</h3>
+                    <div class="flex items-start gap-3 text-sm text-cream/80">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-amberGold shrink-0 mt-0.5"></i>
+                        <div>
+                            <div class="font-medium text-cream">м. Івано-Франківськ</div>
+                            <div>вул. Владики Софрона Мудрого, 39</div>
+                            <div class="text-xs text-cream/60 mt-0.5">(район Княгинин)</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 text-sm text-cream/80">
+                        <i data-lucide="clock" class="w-5 h-5 text-amberGold shrink-0 mt-0.5"></i>
+                        <div>
+                            <div class="font-medium text-cream">Графік роботи</div>
+                            <div>Пн–Нд: 09:00 – 20:00 (без вихідних)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Телефон для замовлень -->
+                <div class="space-y-4">
+                    <h3 class="font-serif text-lg font-bold text-amberLight">Замовлення та доставка</h3>
+                    <div class="flex items-start gap-3 text-sm text-cream/80">
+                        <i data-lucide="phone" class="w-5 h-5 text-amberGold shrink-0 mt-0.5"></i>
+                        <div>
+                            <a href="tel:+380990000000" class="text-lg font-bold text-cream hover:text-amberLight transition-colors block">
+                                +38 (099) 000-00-00
+                            </a>
+                            <span class="text-xs text-cream/60">Приймаємо попередні замовлення до свят</span>
+                        </div>
+                    </div>
+                    <div class="bg-charcoal/80 border border-amberGold/25 rounded-2xl p-4 text-xs text-cream/75 leading-relaxed">
+                        <strong class="text-amberLight">Доставка по Івано-Франківську:</strong> щодня з 10:00 до 19:00. При замовленні від 1000 ₴ — доставка безкоштовна!
+                    </div>
+                </div>
+            </div>
+<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/50">
+                <div>© <span id="currentYear"></span> «Єзупільські ковбаси». Всі права захищено.</div>
+                <div>Зроблено з любов'ю до прикарпатських традицій 🇺🇦</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== МОДАЛЬНЕ ВІКНО СКЛАДУ ТОВАРУ ==================== -->
+    <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeDetailsModal()" class="absolute inset-0 bg-charcoal/75 backdrop-blur-sm"></div>
+        <div class="relative bg-cream text-charcoal rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-craft-lg border border-parchment fade-in z-10">
+            <button onclick="closeDetailsModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-parchment text-warmGray hover:text-charcoal transition-colors" aria-label="Закрити">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="detailsModalContent">
+                <!-- Наповнюється через JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ВИСУВНИЙ КОШИК (CART DRAWER) ==================== -->
+    <div id="cartOverlay" onclick="closeCart()" class="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm hidden transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-cream text-charcoal shadow-2xl translate-x-full drawer-transition flex flex-col">
+        <!-- Шапка кошика -->
+        <div class="px-6 py-5 bg-charcoal text-cream flex items-center justify-between border-b border-amberGold/30">
+            <div class="flex items-center gap-3">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-amberGold"></i>
+                <h2 class="font-serif text-xl font-bold">Ваш кошик</h2>
+            </div>
+            <button onclick="closeCart()" class="p-2 rounded-full hover:bg-espresso text-cream/80 hover:text-amberLight transition-colors" aria-label="Закрити кошик">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Вміст кошика -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Наповнюється через JS -->
+        </div>
+
+        <!-- Підсумок та форма замовлення -->
+        <div id="cartFooter" class="border-t border-parchment bg-white p-6 space-y-4 shadow-[0_-10px_25px_-10px_rgba(0,0,0,0.08)]">
+            <div class="flex items-center justify-between text-base">
+                <span class="text-warmGray font-medium">Загальна сума:</span>
+                <span id="cartTotalPrice" class="font-serif text-2xl font-bold text-terracotta">0 ₴</span>
+            </div>
+
+            <!-- Форма швидкого оформлення -->
+            <form id="checkoutForm" onsubmit="submitOrder(event)" class="space-y-3 pt-2 border-t border-parchment">
+                <div>
+                    <label class="block text-xs font-semibold text-warmGray mb-1">Ваше ім'я *</label>
+                    <input type="text" id="customerName" required placeholder="Наприклад, Оксана" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-parchment focus:border-amberGold focus:ring-2 focus:ring-amberGold/20 outline-none text-sm transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-warmGray mb-1">Телефон *</label>
+                    <input type="tel" id="customerPhone" required placeholder="+38 (0) _--" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-parchment focus:border-amberGold focus:ring-2 focus:ring-amberGold/20 outline-none text-sm transition-all">
+                </div>
+<div>
+                    <label class="block text-xs font-semibold text-warmGray mb-1">Спосіб отримання</label>
+                    <select id="deliveryMethod" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-parchment focus:border-amberGold focus:ring-2 focus:ring-amberGold/20 outline-none text-sm transition-all">
+                        <option value="pickup">Самовивіз (вул. Владики Софрона Мудрого, 39)</option>
+                        <option value="delivery">Доставка по Івано-Франківську</option>
+                    </select>
+                </div>
+                <button type="submit" id="submitOrderBtn" class="w-full bg-gradient-to-r from-terracotta to-burgundy hover:from-burgundy hover:to-terracotta text-cream font-semibold py-3.5 rounded-full shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 mt-2">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i>
+                    <span>Оформити замовлення</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- ==================== ТОСТ-ПОВІДОМЛЕННЯ ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-charcoal text-cream px-5 py-3 rounded-full shadow-xl border border-amberGold/40 flex items-center gap-2.5 text-sm font-medium pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-amberGold"></i>
+        <span id="toastMessage">Додано в кошик</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // База даних товарів
+        const products = [
+            {
+                id: 1,
+                name: "Єзупільська домашня кільцева",
+                category: "Копчені",
+                price: 395,
+                unit: "кг",
+                step: 0.5,
+                badge: "Хіт",
+                emoji: "🥓",
+                bgGradient: "from-amber-900/20 via-orange-900/10 to-stone-900/20",
+                shortDesc: "Ароматна свиняча ковбаса, копчена на букових та вільхових дровах.",
+                ingredients: "Добірна свинина (лопатка, шия), свіжий часник, сіль кухонна, чорний мелений перець, коріандр, натуральна свиняча оболонка.",
+                weightNote: "Орієнтовна вага 1 кільця — 0.4–0.6 кг"
+            },
+            {
+                id: 2,
+                name: "Дрогобицька фірмова",
+                category: "Варено-копчені",
+                price: 420,
+                unit: "кг",
+                step: 0.5,
+                badge: "Популярне",
+                emoji: "🌭",
+                bgGradient: "from-red-900/20 via-amber-900/10 to-stone-900/20",
+                shortDesc: "Класика Галичини з крупнорубленої свинини та нотками кмину.",
+                ingredients: "Свинина нежирна 100%, часник, перець чорний, кмин, мускатний горіх, сіль.",
+                weightNote: "Продається від 0.5 кг"
+            },
+            {
+                id: 3,
+                name: "Шинка запечена в травах",
+                category: "Делікатеси",
+                price: 460,
+                unit: "кг",
+                step: 0.5,
+                badge: "Без диму",
+                emoji: "🍖",
+                bgGradient: "from-orange-800/20 via-amber-800/10 to-red-900/15",
+                shortDesc: "Ніжна цільном'язова шинка, повільно запечена з розмарином і паприкою.",
+                ingredients: "Цільна свиняча шинка, паприка солодка, розмарин, чебрець, лавровий лист, часник, морська сіль.",
+                weightNote: "Ідеально для нарізки на бутерброди"
+            },
+            {
+                id: 4,
+                name: "Підчеревина копчена на вишні",
+                category: "Копчені",
+                price: 380,
+unit: "кг",
+                step: 0.5,
+                badge: "Ароматна",
+                emoji: "🥩",
+                bgGradient: "from-rose-950/25 via-amber-900/15 to-stone-900/20",
+                shortDesc: "Золотиста підчеревина з м'ясними прошарками, копчена на вишневій щепі.",
+                ingredients: "Свиняча підчеревина першого ґатунку, часник, чорний перець, лавровий лист, сіль.",
+                weightNote: "Доставляємо апетитними шматками від 0.5 кг"
+            },
+            {
+                id: 5,
+                name: "Сало по-прикарпатськи",
+                category: "Сало та шпик",
+                price: 260,
+                unit: "кг",
+                step: 0.5,
+                badge: "Традиція",
+                emoji: "🧈",
+                bgGradient: "from-amber-700/15 via-yellow-900/10 to-stone-800/15",
+                shortDesc: "Ніжне, як масло, сало у пряній обсипці з часнику та меленого перцю.",
+                ingredients: "Свиняче сало хребтове, часник свіжий, перець чорний та червоний мелений, коріандр, сіль.",
+                weightNote: "Продається від 0.5 кг"
+            },
+            {
+                id: 6,
+                name: "Салямі фірмова",
+                category: "Варено-копчені",
+                price: 445,
+                unit: "кг",
+                step: 0.5,
+                badge: "Новинка",
+                emoji: "🍕",
+                bgGradient: "from-red-950/25 via-terracotta/15 to-stone-900/20",
+                shortDesc: "Поєднання яловичини та свинини з дрібним шпиком і пікантним ароматом.",
+                ingredients: "Яловичина вищого ґатунку, свинина, шпик хребтовий, кардамон, чорний перець, сіль.",
+                weightNote: "Паличка важить приблизно 0.5 кг"
+            },
+            {
+                id: 7,
+                name: "Балик сиров'ялений",
+                category: "Делікатеси",
+                price: 540,
+                unit: "кг",
+                step: 0.5,
+                badge: "Преміум",
+                emoji: "🔪",
+                bgGradient: "from-burgundy/25 via-stone-900/20 to-amber-950/20",
+                shortDesc: "Вишуканий м'ясний делікатес тривалого в'ялення зі спеціями.",
+                ingredients: "Свиняча вирізка (корейка без кістки), сіль морська, суміш перців, ялівець, часник.",
+                weightNote: "Шматочки від 0.3–0.5 кг"
+            },
+            {
+                id: 8,
+                name: "Мисливські ковбаски",
+                category: "Копчені",
+                price: 390,
+                unit: "кг",
+                step: 0.5,
+                badge: "До пікніка",
+                emoji: "🔥",
+                bgGradient: "from-amber-900/25 via-terracotta/20 to-charcoal/20",
+                shortDesc: "Тонкі, підсушені та добре прокопчені ковбаски для перекусу чи компанії.",
+                ingredients: "Свинина, яловичина, паприка копчена, часник, чорний перець, кмин, сіль.",
+                weightNote: "Зручно брати по 0.5 кг"
+            }
+        ];
+
+        const categories = ["Усі", "Копчені", "Варено-копчені", "Делікатеси", "Сало та шпик"];
+        let activeCategory = "Усі";
+        let cart = [];
+
+        // Ініціалізація при завантаженні сторінки
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("currentYear").textContent = new Date().getFullYear();
+            loadCartFromStorage();
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+            lucide.createIcons();
+        });
+
+        // Збереження/завантаження кошика
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem("yezu_cart", JSON.stringify(cart));
+            } catch (e) {}
+        }
+
+        function loadCartFromStorage() {
+            try {
+                const saved = localStorage.getItem("yezu_cart");
+                if (saved) cart = JSON.parse(saved);
+            } catch (e) {
+                cart = [];
+            }
+        }
+// Мобільне меню
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobileMenu");
+            menu.classList.toggle("hidden");
+        }
+
+        // Рендер кнопок категорій
+        function renderCategories() {
+            const container = document.getElementById("categoryFilters");
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                return 
+                    <button onclick="setCategory('${cat}')" class="px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 ${
+                        isActive 
+                            ? 'bg-charcoal text-amberLight shadow-md scale-105 border border-amberGold/40' 
+                            : 'bg-white text-warmGray hover:text-charcoal hover:bg-cream border border-parchment'
+                    }">
+                        ${cat}
+                    </button>
+                ;
+            }).join("");
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        // Рендер карток товарів
+        function renderProducts() {
+            const grid = document.getElementById("productsGrid");
+            const filtered = activeCategory === "Усі" 
+                ? products 
+                : products.filter(p => p.category === activeCategory);
+
+            grid.innerHTML = filtered.map(product => `
+                <article class="bg-white rounded-3xl overflow-hidden border border-parchment shadow-craft hover:shadow-craft-lg transition-all duration-300 hover:-translate-y-1 flex flex-col group fade-in">
+                    <!-- Візуальний верх картки (без зовнішніх битих зображень) -->
+                    <div class="relative h-48 bg-gradient-to-br ${product.bgGradient} flex items-center justify-center p-6 border-b border-parchment/70 overflow-hidden">
+                        <span class="absolute top-3.5 left-3.5 bg-charcoal/90 text-amberLight text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+                            ${product.badge}
+                        </span>
+                        <span class="text-7xl drop-shadow-md group-hover:scale-110 transition-transform duration-300 select-none" aria-hidden="true">
+                            ${product.emoji}
+                        </span>
+                    </div>
+
+                    <!-- Контент -->
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-terracotta mb-1">
+                            ${product.category}
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-charcoal leading-snug mb-2">
+                            ${product.name}
+                        </h3>
+                        <p class="text-xs text-warmGray leading-relaxed mb-4 flex-1">
+                            ${product.shortDesc}
+                        </p>
+
+                        <!-- Кнопка складу -->
+                        <button onclick="openDetailsModal(${product.id})" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amberGold hover:text-terracotta transition-colors mb-4 w-fit">
+                            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                            <span>Склад та деталі</span>
+                        </button>
+
+                        <!-- Ціна та кнопка У кошик -->
+                        <div class="pt-3.5 border-t border-parchment flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xl font-bold text-charcoal">${product.price} ₴</span>
+<span class="text-xs text-warmGray">/ ${product.unit}</span>
+                            </div>
+                            <button onclick="addToCart(${product.id})" class="bg-terracotta hover:bg-burgundy text-cream text-xs font-semibold px-4 py-2.5 rounded-full shadow-sm hover:shadow transition-all active:scale-95 flex items-center gap-1.5">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>У кошик</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            ).join("");
+
+            lucide.createIcons();
+        }
+
+        // Модальне вікно складу
+        function openDetailsModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const content = document.getElementById("detailsModalContent");
+            content.innerHTML = 
+                <div class="flex items-center gap-4 mb-5">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${product.bgGradient} border border-parchment flex items-center justify-center text-4xl shrink-0">
+                        ${product.emoji}
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">${product.category}</span>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal leading-tight">${product.name}</h3>
+                    </div>
+                </div>
+                <p class="text-sm text-warmGray mb-4">${product.shortDesc}</p>
+                <div class="bg-white rounded-2xl p-4 border border-parchment mb-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5 flex items-center gap-1.5">
+                        <i data-lucide="leaf" class="w-4 h-4 text-amberGold"></i>
+                        <span>Склад продукту:</span>
+                    </div>
+                    <p class="text-sm text-espresso leading-relaxed">${product.ingredients}</p>
+                </div>
+                <div class="text-xs text-warmGray mb-6 flex items-center gap-1.5">
+                    <i data-lucide="scale" class="w-4 h-4 text-terracotta"></i>
+                    <span>${product.weightNote}</span>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-parchment">
+                    <div>
+                        <span class="text-2xl font-bold text-charcoal">${product.price} ₴</span>
+                        <span class="text-xs text-warmGray">/ ${product.unit}</span>
+                    </div>
+                    <button onclick="addToCart(${product.id}); closeDetailsModal();" class="bg-terracotta hover:bg-burgundy text-cream font-semibold px-6 py-3 rounded-full shadow-md transition-all flex items-center gap-2 text-sm">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>Додати 0.5 кг</span>
+                    </button>
+                </div>
+            `;
+            const modal = document.getElementById("detailsModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function closeDetailsModal() {
+            const modal = document.getElementById("detailsModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // Керування кошиком
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+if (existing) {
+                existing.qty = Math.round((existing.qty + product.step) * 10) / 10;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    unit: product.unit,
+                    step: product.step,
+                    emoji: product.emoji,
+                    qty: product.step
+                });
+            }
+
+            saveCartToStorage();
+            updateCartUI();
+            showToast(«${product.name}» додано в кошик);
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            const newQty = Math.round((item.qty + delta) * 10) / 10;
+            if (newQty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            } else {
+                item.qty = newQty;
+            }
+            saveCartToStorage();
+            updateCartUI();
+        }
+
+        function removeItem(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            saveCartToStorage();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById("cartCountBadge");
+            const container = document.getElementById("cartItemsContainer");
+            const totalEl = document.getElementById("cartTotalPrice");
+            const footer = document.getElementById("cartFooter");
+
+            badge.textContent = cart.length;
+            badge.classList.add("scale-125");
+            setTimeout(() => badge.classList.remove("scale-125"), 150);
+
+            if (cart.length === 0) {
+                container.innerHTML = 
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-warmGray">
+                        <div class="w-20 h-20 rounded-full bg-parchment flex items-center justify-center text-4xl mb-4">🧺</div>
+                        <p class="font-serif text-xl font-bold text-charcoal mb-2">Кошик порожній</p>
+                        <p class="text-sm max-w-[240px]">Додайте улюблені ковбаски чи делікатеси з каталогу.</p>
+                        <button onclick="closeCart()" class="mt-6 bg-terracotta text-cream text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-burgundy transition-colors">
+                            Перейти до каталогу
+                        </button>
+                    </div>
+                ;
+                footer.classList.add("hidden");
+                return;
+            }
+
+            footer.classList.remove("hidden");
+            let total = 0;
+
+            container.innerHTML = cart.map(item => {
+                const itemSum = Math.round(item.price * item.qty);
+                total += itemSum;
+                return `
+                    <div class="bg-white rounded-2xl p-4 border border-parchment shadow-sm flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-xl bg-cream flex items-center justify-center text-2xl shrink-0 border border-parchment">
+                            ${item.emoji}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-serif text-sm font-bold text-charcoal truncate">${item.name}</h4>
+                            <div class="text-xs text-warmGray">${item.price} ₴ / ${item.unit}</div>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="inline-flex items-center bg-cream rounded-full border border-parchment">
+                                    <button onclick="changeQty(${item.id}, -${item.step})" class="w-7 h-7 flex items-center justify-center text-charcoal hover:text-terracotta font-bold text-sm rounded-full">-</button>
+<span class="px-2 text-xs font-bold text-charcoal">${item.qty} ${item.unit}</span>
+                                    <button onclick="changeQty(${item.id}, ${item.step})" class="w-7 h-7 flex items-center justify-center text-charcoal hover:text-terracotta font-bold text-sm rounded-full">+</button>
+                                </div>
+                                <span class="font-bold text-sm text-terracotta">${itemSum} ₴</span>
+                            </div>
+                        </div>
+                        <button onclick="removeItem(${item.id})" class="p-1.5 text-warmGray/70 hover:text-terracotta transition-colors self-start" aria-label="Видалити">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                ;
+            }).join("");
+
+            totalEl.textContent = ${total} ₴;
+            lucide.createIcons();
+        }
+
+        function openCart() {
+            document.getElementById("cartOverlay").classList.remove("hidden");
+            document.getElementById("cartDrawer").classList.remove("translate-x-full");
+            document.body.classList.add("overflow-hidden");
+        }
+
+        function closeCart() {
+            document.getElementById("cartOverlay").classList.add("hidden");
+            document.getElementById("cartDrawer").classList.add("translate-x-full");
+            document.body.classList.remove("overflow-hidden");
+        }
+
+        // Оформлення замовлення
+        function submitOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById("customerName").value.trim();
+            const phone = document.getElementById("customerPhone").value.trim();
+            const method = document.getElementById("deliveryMethod").value;
+
+            if (!name || !phone) return;
+
+            const container = document.getElementById("cartItemsContainer");
+            const footer = document.getElementById("cartFooter");
+            const orderNumber = Math.floor(1000 + Math.random() * 9000);
+            const methodText = method === "pickup" 
+                ? "Самовивіз із вул. Владики Софрона Мудрого, 39" 
+                : "Доставка кур'єром по Івано-Франківську";
+
+            // Очищення кошика
+            cart = [];
+            saveCartToStorage();
+            document.getElementById("cartCountBadge").textContent = "0";
+            footer.classList.add("hidden");
+
+            container.innerHTML = 
+                <div class="h-full flex flex-col items-center justify-center text-center py-8 px-4 fade-in">
+                    <div class="w-20 h-20 rounded-full bg-green-100 text-green-700 flex items-center justify-center mb-5 shadow-inner">
+                        <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Дякуємо, ${name}!</h3>
+                    <p class="text-sm text-warmGray mb-4">
+                        Ваше замовлення <strong class="text-charcoal">#${orderNumber}</strong> успішно прийнято. Ми зателефонуємо на номер <strong class="text-charcoal">${phone}</strong> для підтвердження.
+                    </p>
+                    <div class="bg-white rounded-2xl p-4 border border-parchment text-xs text-espresso w-full mb-6">
+                        <strong class="text-terracotta block mb-1">Спосіб отримання:</strong>
+                        ${methodText}
+                    </div>
+                    <button onclick="closeCart(); updateCartUI();" class="bg-charcoal hover:bg-espresso text-amberLight font-semibold px-8 py-3 rounded-full text-sm transition-colors">
+                        Повернутися на сайт
+                    </button>
+                </div>
+            `;
+            document.getElementById("checkoutForm").reset();
+            lucide.createIcons();
+        }
+// Тост-повідомлення
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMessage").textContent = msg;
+            toast.classList.remove("opacity-0", "translate-y-4");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-4");
+                toast.classList.remove("opacity-100", "translate-y-0");
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
+`
